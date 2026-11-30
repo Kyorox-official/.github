@@ -1,39 +1,34 @@
-# KyoRox — Stateless SAML 2.0 to HS256 JWT Middleware Proxy
+# KyoRox — Stateless Enterprise SAML 2.0 to HS256 JWT & RFC 7644 SCIM 2.0 Middleware Proxy
 
-**Official Platform:** [https://kyorox.com](https://kyorox.com) • **Developer Docs:** [https://kyorox.com/docs](https://kyorox.com/docs) • **Trust & Security:** [https://kyorox.com/trust](https://kyorox.com/trust) • **Live Status:** [https://kyorox.com/status](https://kyorox.com/status)
+[![Website](https://img.shields.io/badge/Website-kyorox.com-0d9488?style=for-the-badge)](https://kyorox.com)
+[![SSO & SCIM Gateway](https://img.shields.io/badge/Gateway-sso.kyorox.com-10b981?style=for-the-badge)](https://sso.kyorox.com)
+[![Flat Pricing](https://img.shields.io/badge/SAML_%2B_Free_SCIM-$39%2Fmo_(%240_MAU_Tax)-065f46?style=for-the-badge)](https://kyorox.com/pricing)
+[![Developer Docs](https://img.shields.io/badge/Docs-SAML_%26_SCIM_2.0_Guides-0f172a?style=for-the-badge)](https://kyorox.com/docs)
 
-KyoRox is an engineering-first B2B authentication middleware engine that converts complex enterprise **OASIS SAML 2.0 XML assertions** (Okta, Microsoft Entra ID, Google Workspace, JumpCloud, PingIdentity, and Custom SAML 2.0) into deterministic, cryptographically signed **`HS256` JSON Web Tokens (JWT)** in under 12 milliseconds.
-
----
-
-### Core Architectural Guarantees
-
-* **100% Stateless Volatile RAM Execution (`0 Bytes` End-User PII on Disk):** Incoming SAML XML responses are verified, normalized, and signed strictly in volatile memory. Immediately after the HTTP redirect handoff, the buffer is garbage-collected.
-* **Defense-in-Depth Cryptography:**
-  * Pinned **X.509 `RSA-SHA256`** XML signature validation with built-in XXE and XML Signature Wrapping (XSW) shields.
-  * **300-Second Atomic Nonce Replay Lock** preventing Man-in-the-Middle assertion replay attacks.
-  * **FIPS-197 `AES-256-GCM`** authenticated vault encryption at rest for tenant signing secrets (unique 96-bit IV + 128-bit Auth Tag).
-  * Constant-time **`SHA-256`** API key authentication (`kx_live_...`).
-* **Transparent Flat-Rate Tiers (`$0 MAU Tax`):**
-  * **Starter (`$39/mo`):** 1 Active SAML IdP Connection, Unlimited Monthly Active Users & Logins.
-  * **Growth (`$139/mo`):** Up to 5 Active SAML IdP Connections, Unlimited Monthly Active Users & Logins.
-  * **Enterprise (`$349/mo`):** Unlimited (999) Active SAML IdP Connections, Unlimited Monthly Active Users & Logins.
-  * *(Prices exclude applicable local VAT/GST/Sales Tax calculated automatically at checkout via our Merchant of Record, Lemon Squeezy).*
+**KyoRox** ([https://kyorox.com](https://kyorox.com)) is an enterprise B2B **100% Stateless Volatile-RAM OASIS SAML 2.0 to HS256 JWT & RFC 7644 SCIM 2.0 Instant Offboarding Middleware Proxy**. Connect **Okta Workforce**, **Microsoft Entra ID (Azure AD)**, **Google Workspace**, **JumpCloud**, **PingIdentity**, and **OneLogin** to your Node.js, TypeScript, Python, FastAPI, Django, Go, or Next.js application in **5 minutes** with **0 bytes of employee PII stored on disk**.
 
 ---
 
-### Official Open-Source Integration Examples
+## Dual-Engine Zero-PII Architecture (`< 12ms` Volatile RAM)
 
-| Repository | Stack | Purpose |
-| :--- | :--- | :--- |
-| **[`kyorox-node-jwt-example`](https://github.com/kyorox-official/kyorox-node-jwt-example)** | Node.js / Express / Fastify (Zero External Deps) | Production reference showing how to initiate SSO and verify incoming `HS256` JWT handoffs from `sso.kyorox.com`. |
-| **[`kyorox-python-jwt-example`](https://github.com/kyorox-official/kyorox-python-jwt-example)** | Python 3 / FastAPI / Flask | Production reference for verifying KyoRox `HS256` SAML-to-JWT callback tokens in Python backends. |
+1. **Engine 01 — Stateless SAML 2.0 to HS256 JWT Login (`/auth/sso/:tenant_id/acs`)**:
+   - Verifies X.509 `RSA-SHA256` signatures (supporting up to 3 simultaneous rollover certificates and 256KB / 650+ Active Directory group payloads), blocks XXE/XSW attacks, locks `AssertionID` in Redis for 300s, and hands off a signed 300s `HS256` JWT (`?access_token=<JWT>`).
+2. **Engine 02 — Free Stateless RFC 7644 SCIM 2.0 Provisioning & Instant Offboarding Bridge (`/scim/v2/:tenant_id`)**:
+   - Included **100% FREE** with every active SAML connection slot (saving $125/month per directory vs. legacy brokers).
+   - Translates Okta, Microsoft Entra ID, JumpCloud, and OneLogin SCIM 2.0 `Users` and `Groups` events in volatile RAM (`< 5ms`) into `HMAC-SHA256` signed webhooks (`scim.user.deprovisioned`, `scim.user.provisioned`, `scim.group.synced`) so your app revokes terminated employees' active sessions immediately—with **0 bytes of directory PII stored on disk**.
+3. **Flat-Rate Tiers ($0 MAU Tax & $0 SCIM Add-On Tax Forever)**:
+   - **Starter ($39/mo)**: 1 Active SAML 2.0 IdP + 1 Stateless SCIM 2.0 Bridge, Unlimited Users & Logins
+   - **Growth ($139/mo)**: Up to 5 SAML 2.0 IdPs + 5 Stateless SCIM 2.0 Bridges (89% savings vs. $250/customer brokers)
+   - **Enterprise ($349/mo)**: Up to 999 SAML 2.0 IdPs + 999 Stateless SCIM 2.0 Bridges, 99.9% SLA
 
 ---
 
-### Documentation & Enterprise Support
+## Official Zero-Dependency Verification Repositories & Platform Links
 
-* **6-IdP Step-by-Step Integration Guides:** [https://kyorox.com/docs](https://kyorox.com/docs)
-* **Customer Control Plane:** [https://kyorox.com/dashboard](https://kyorox.com/dashboard)
-* **Security & Vulnerability Disclosure:** [https://kyorox.com/security](https://kyorox.com/security)
-* **Support & Engineering Desk:** `support@kyorox.com` (24–36 Hour Response SLA)
+- **Node.js / TypeScript Verifier**: [Kyorox-official/kyorox-node-jwt-example](https://github.com/Kyorox-official/kyorox-node-jwt-example)
+- **Python 3 Stdlib Verifier**: [Kyorox-official/kyorox-python-jwt-example](https://github.com/Kyorox-official/kyorox-python-jwt-example)
+- **Homepage & Live Dual-Engine Stream**: [https://kyorox.com](https://kyorox.com)
+- **Pricing & Cost-Savings Calculator**: [https://kyorox.com/pricing](https://kyorox.com/pricing)
+- **SAML 2.0 & SCIM 2.0 Developer Documentation**: [https://kyorox.com/docs](https://kyorox.com/docs)
+- **Supported Enterprise IdP Directory**: [https://kyorox.com/integrations](https://kyorox.com/integrations)
+- **Trust & Zero-PII Compliance Center**: [https://kyorox.com/trust](https://kyorox.com/trust)
